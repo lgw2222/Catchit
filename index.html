@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0b0f" />
+<title>Catch</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="icon" href="icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0b0b0f;
+    --surface:#15151b;
+    --surface-2:#1c1c24;
+    --text:#ededf2;
+    --muted:#8a8a99;
+    --line:#26262f;
+    --yt:#ff0033;
+    --tt-a:#25f4ee;
+    --tt-b:#fe2c55;
+    --ig-a:#feda75;
+    --ig-b:#d62976;
+    --ig-c:#4f5bd5;
+    --x-a:#f5f5f8;
+    --x-b:#7a7a86;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    min-height:100vh;
+    padding-bottom:48px;
+  }
+  .mono{font-family:"JetBrains Mono",monospace;}
+  header{
+    padding:28px 20px 18px;
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-mark{
+    width:40px;height:40px;border-radius:11px;
+    background:var(--bg);
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+    overflow:hidden;
+    flex-shrink:0;
+  }
+  .brand-mark::before{
+    content:"";
+    position:absolute;inset:3px;
+    border-radius:50%;
+    background:
+      conic-gradient(var(--yt) 0deg 84deg, transparent 84deg 96deg,
+                     var(--tt-a) 96deg 174deg, transparent 174deg 186deg,
+                     var(--ig-b) 186deg 264deg, transparent 264deg 276deg,
+                     var(--x-a) 276deg 354deg, transparent 354deg 360deg);
+    -webkit-mask:radial-gradient(circle, transparent 38%, black 40%);
+            mask:radial-gradient(circle, transparent 38%, black 40%);
+  }
+  .brand-mark svg{position:relative;z-index:1;}
+  h1{
+    font-family:"Space Grotesk",sans-serif;
+    font-size:21px;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .tagline{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:2px;
+  }
+  .clear-btn{
+    background:none;
+    border:1px solid var(--line);
+    color:var(--muted);
+    font-size:11px;
+    font-family:"JetBrains Mono",monospace;
+    padding:7px 11px;
+    border-radius:8px;
+    cursor:pointer;
+    white-space:nowrap;
+    margin-top:4px;
+  }
+  .clear-btn:active{background:var(--surface);}
+
+  details.setup{
+    margin:0 20px 16px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:2px 14px;
+  }
+  details.setup summary{
+    font-size:12.5px;
+    font-family:"JetBrains Mono",monospace;
+    color:var(--muted);
+    padding:11px 0;
+    cursor:pointer;
+  }
+  details.setup[open] summary{color:var(--text);}
+  .setup-body{
+    padding:2px 0 16px;
+    font-size:13.5px;
+    line-height:1.55;
+    color:#c7c7d1;
+  }
+  .setup-body h4{
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--muted);
+    margin:14px 0 6px;
+    font-family:"JetBrains Mono",monospace;
+    font-weight:500;
+  }
+  .setup-body ol{margin:0;padding-left:20px;}
+  .setup-body li{margin-bottom:6px;}
+  .setup-body code{
+    background:var(--surface-2);
+    border-radius:4px;
+    padding:1px 5px;
+    font-family:"JetBrains Mono",monospace;
+    font-size:12.5px;
+  }
+
+  form.capture{
+    margin:0 20px 22px;
+    display:flex;
+    gap:8px;
+  }
+  form.capture input{
+    flex:1;
+    background:var(--surface);
+    border:1px solid var(--line);
+    color:var(--text);
+    border-radius:10px;
+    padding:13px 14px;
+    font-size:14px;
+    min-width:0;
+  }
+  form.capture input:focus{outline:2px solid #4f5bd5; outline-offset:1px;}
+  form.capture button{
+    background:var(--text);
+    color:var(--bg);
+    border:none;
+    border-radius:10px;
+    padding:0 18px;
+    font-weight:600;
+    font-size:14px;
+    cursor:pointer;
+    flex-shrink:0;
+  }
+  form.capture button:active{opacity:.8;}
+  .capture-error{
+    margin:-14px 20px 18px;
+    color:#ff6b81;
+    font-size:12.5px;
+    font-family:"JetBrains Mono",monospace;
+    display:none;
+  }
+
+  #feed{padding:0 20px;display:flex;flex-direction:column;gap:16px;}
+
+  .empty{
+    border:1px dashed var(--line);
+    border-radius:14px;
+    padding:40px 22px;
+    text-align:center;
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.6;
+  }
+  .empty strong{color:var(--text);display:block;font-family:"Space Grotesk",sans-serif;font-size:16px;margin-bottom:6px;}
+
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .accent{height:3px;width:100%;}
+  .accent-youtube{background:var(--yt);}
+  .accent-tiktok{background:linear-gradient(90deg,var(--tt-a),var(--tt-b));}
+  .accent-instagram{background:linear-gradient(90deg,var(--ig-a),var(--ig-b),var(--ig-c));}
+  .accent-x{background:linear-gradient(90deg,var(--x-a),var(--x-b));}
+
+  .card-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:11px 14px 9px;
+  }
+  .platform-tag{
+    display:flex;align-items:center;gap:7px;
+    font-family:"JetBrains Mono",monospace;
+    font-size:11px;
+    letter-spacing:.05em;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+  .dot-youtube{background:var(--yt);}
+  .dot-tiktok{background:linear-gradient(135deg,var(--tt-a),var(--tt-b));}
+  .dot-instagram{background:linear-gradient(135deg,var(--ig-a),var(--ig-b));}
+  .dot-x{background:var(--x-a);}
+  .card-time{color:var(--muted);}
+  .remove-btn{
+    background:none;border:none;color:var(--muted);
+    font-size:16px;cursor:pointer;padding:2px 6px;line-height:1;
+  }
+  .remove-btn:active{color:var(--text);}
+
+  .embed-wrap{padding:0 14px 12px;}
+  .yt-frame{
+    position:relative;width:100%;
+    padding-top:56.25%;
+    border-radius:9px;overflow:hidden;
+    background:#000;
+  }
+  .yt-frame iframe{
+    position:absolute;inset:0;width:100%;height:100%;border:0;
+  }
+  blockquote.tiktok-embed, blockquote.instagram-media, blockquote.twitter-tweet{
+    margin:0 auto !important;
+  }
+  .fallback-link{
+    display:block;
+    margin:0 14px 14px;
+    font-size:12.5px;
+    font-family:"JetBrains Mono",monospace;
+    color:var(--muted);
+    text-decoration:none;
+  }
+  .fallback-link:active{color:var(--text);}
+
+  @keyframes catchPulse{
+    0%{box-shadow:0 0 0 0 var(--pulse-color, #fff);}
+    100%{box-shadow:0 0 0 14px transparent;}
+  }
+  .just-caught{animation:catchPulse 1.1s ease-out;}
+  .just-caught.p-youtube{--pulse-color:rgba(255,0,51,.45);}
+  .just-caught.p-tiktok{--pulse-color:rgba(37,244,238,.4);}
+  .just-caught.p-instagram{--pulse-color:rgba(214,41,118,.4);}
+  .just-caught.p-x{--pulse-color:rgba(245,245,248,.35);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-mark">
+      <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 1 L12 7 L2 13 Z" fill="#ededf2"/></svg>
+    </div>
+    <div>
+      <h1>Catch</h1>
+      <div class="tagline mono">share → lands here in its real player</div>
+    </div>
+  </div>
+  <button class="clear-btn" id="clearAllBtn">clear all</button>
+</header>
+
+<details class="setup">
+  <summary>Setup: get this into your share sheet</summary>
+  <div class="setup-body">
+    <h4>Android</h4>
+    <ol>
+      <li>Deploy this folder (Netlify or GitHub Pages works).</li>
+      <li>Open the deployed link in Chrome, then use the menu → <strong>Add to Home screen</strong> / <strong>Install app</strong>.</li>
+      <li>Once installed, "Catch" will appear as an option whenever you tap <strong>Share</strong> inside YouTube, TikTok, Instagram, or X.</li>
+    </ol>
+    <h4>iPhone</h4>
+    <p>iOS doesn't allow installed web apps to register in the share sheet, so this needs a Shortcut instead:</p>
+    <ol>
+      <li>Open the <strong>Shortcuts</strong> app → <strong>+</strong> → name it "Catch".</li>
+      <li>Add action <strong>Receive Sharesheet Input</strong>, type: <code>URLs</code>.</li>
+      <li>Add action <strong>Open URLs</strong>, set the URL to: <code>https://YOUR-SITE/index.html?url=</code> then append <strong>Shortcut Input</strong>.</li>
+      <li>In the Shortcut's settings (ⓘ), enable <strong>Show in Share Sheet</strong>.</li>
+    </ol>
+  </div>
+</details>
+
+<form class="capture" id="captureForm">
+  <input type="text" id="captureInput" placeholder="Paste a YouTube, TikTok, Instagram, or X link…" autocomplete="off" />
+  <button type="submit">Catch it</button>
+</form>
+<div class="capture-error mono" id="captureError">Couldn't find a YouTube, TikTok, Instagram, or X link in that.</div>
+
+<div id="feed"></div>
+
+<script>
+(function(){
+  var STORAGE_KEY = "catch_history_v1";
+  var PLATFORM_NAMES = { youtube:"YouTube", tiktok:"TikTok", instagram:"Instagram", x:"X" };
+  var freshIds = new Set();
+  var loadedScripts = {};
+
+  function load(){
+    try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch(e){ return []; }
+  }
+  function save(list){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  }
+
+  function extractFirstUrl(text){
+    if(!text) return null;
+    var m = String(text).match(/https?:\/\/[^\s]+/);
+    return m ? m[0].replace(/[)\].,!?]+$/, "") : null;
+  }
+
+  function detectPlatform(url){
+    try{
+      var host = new URL(url).hostname.replace(/^www\./, "");
+      if(host.endsWith("youtube.com") || host === "youtu.be" || host === "m.youtube.com") return "youtube";
+      if(host.endsWith("tiktok.com")) return "tiktok";
+      if(host.endsWith("instagram.com")) return "instagram";
+      if(host.endsWith("twitter.com") || host.endsWith("x.com")) return "x";
+    }catch(e){}
+    return null;
+  }
+
+  function extractYouTubeId(url){
+    var m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
+    return m ? m[1] : null;
+  }
+  function extractTikTokId(url){
+    var m = url.match(/\/video\/(\d+)/);
+    return m ? m[1] : null;
+  }
+
+  function timeAgo(ts){
+    var s = Math.floor((Date.now() - ts) / 1000);
+    if(s < 60) return "just now";
+    var m = Math.floor(s / 60);
+    if(m < 60) return m + "m ago";
+    var h = Math.floor(m / 60);
+    if(h < 24) return h + "h ago";
+    var d = Math.floor(h / 24);
+    return d + "d ago";
+  }
+
+  function addEntry(platform, url, title){
+    var list = load();
+    // avoid exact duplicate of the most recent entry (re-shares, refreshes)
+    if(list.length && list[0].url === url) return list[0].id;
+    var entry = {
+      id: Date.now() + "-" + Math.random().toString(36).slice(2,8),
+      platform: platform,
+      url: url,
+      title: title || "",
+      ts: Date.now()
+    };
+    list.unshift(entry);
+    if(list.length > 60) list = list.slice(0, 60);
+    save(list);
+    freshIds.add(entry.id);
+    return entry.id;
+  }
+
+  function removeEntry(id){
+    save(load().filter(function(e){ return e.id !== id; }));
+    render();
+  }
+
+  function clearAll(){
+    if(!confirm("Clear everything caught here?")) return;
+    save([]);
+    render();
+  }
+
+  function loadScriptOnce(src){
+    if(loadedScripts[src]) return loadedScripts[src];
+    loadedScripts[src] = new Promise(function(resolve){
+      var s = document.createElement("script");
+      s.src = src; s.async = true;
+      s.onload = function(){ resolve(); };
+      s.onerror = function(){ resolve(); };
+      document.body.appendChild(s);
+    });
+    return loadedScripts[src];
+  }
+
+  function reloadTikTokScript(){
+    var old = document.getElementById("tiktok-embed-script");
+    if(old) old.remove();
+    var s = document.createElement("script");
+    s.id = "tiktok-embed-script";
+    s.async = true;
+    s.src = "https://www.tiktok.com/embed.js";
+    document.body.appendChild(s);
+  }
+
+  function buildEmbed(entry){
+    var wrap = document.createElement("div");
+    wrap.className = "embed-wrap";
+
+    if(entry.platform === "youtube"){
+      var id = extractYouTubeId(entry.url);
+      if(id){
+        wrap.innerHTML =
+          '<div class="yt-frame"><iframe src="https://www.youtube.com/embed/' + id +
+          '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
+      }
+    } else if(entry.platform === "tiktok"){
+      var vid = extractTikTokId(entry.url);
+      var bq = document.createElement("blockquote");
+      bq.className = "tiktok-embed";
+      bq.setAttribute("cite", entry.url);
+      if(vid) bq.setAttribute("data-video-id", vid);
+      bq.style.maxWidth = "100%";
+      bq.style.minWidth = "260px";
+      bq.innerHTML = "<section></section>";
+      wrap.appendChild(bq);
+    } else if(entry.platform === "instagram"){
+      var bq2 = document.createElement("blockquote");
+      bq2.className = "instagram-media";
+      bq2.setAttribute("data-instgrm-permalink", entry.url);
+      bq2.setAttribute("data-instgrm-version", "14");
+      bq2.style.margin = "0";
+      wrap.appendChild(bq2);
+    } else if(entry.platform === "x"){
+      var bq3 = document.createElement("blockquote");
+      bq3.className = "twitter-tweet";
+      var a = document.createElement("a");
+      a.href = entry.url;
+      bq3.appendChild(a);
+      wrap.appendChild(bq3);
+    }
+
+    var link = document.createElement("a");
+    link.className = "fallback-link";
+    link.href = entry.url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "open in " + PLATFORM_NAMES[entry.platform] + " ↗";
+    wrap.appendChild(link);
+
+    return wrap;
+  }
+
+  function render(){
+    var feed = document.getElementById("feed");
+    var list = load();
+    feed.innerHTML = "";
+
+    if(list.length === 0){
+      var empty = document.createElement("div");
+      empty.className = "empty";
+      empty.innerHTML = "<strong>Nothing caught yet</strong>Share a video here from YouTube, TikTok, Instagram, or X — or paste a link below.";
+      feed.appendChild(empty);
+      return;
+    }
+
+    var needsTikTok = false, needsInstagram = false, needsX = false;
+
+    list.forEach(function(entry){
+      var card = document.createElement("div");
+      card.className = "card";
+      if(freshIds.has(entry.id)) card.classList.add("just-caught", "p-" + entry.platform);
+
+      var accent = document.createElement("div");
+      accent.className = "accent accent-" + entry.platform;
+      card.appendChild(accent);
+
+      var head = document.createElement("div");
+      head.className = "card-head";
+      head.innerHTML =
+        '<div class="platform-tag"><span class="dot dot-' + entry.platform + '"></span>' +
+        PLATFORM_NAMES[entry.platform] + '</div>' +
+        '<div style="display:flex;align-items:center;gap:10px;">' +
+        '<span class="card-time mono">' + timeAgo(entry.ts) + '</span>' +
+        '<button class="remove-btn" aria-label="Remove" data-id="' + entry.id + '">×</button>' +
+        '</div>';
+      card.appendChild(head);
+
+      card.appendChild(buildEmbed(entry));
+      feed.appendChild(card);
+
+      if(entry.platform === "tiktok") needsTikTok = true;
+      if(entry.platform === "instagram") needsInstagram = true;
+      if(entry.platform === "x") needsX = true;
+    });
+
+    feed.querySelectorAll(".remove-btn").forEach(function(btn){
+      btn.addEventListener("click", function(){ removeEntry(btn.getAttribute("data-id")); });
+    });
+
+    if(needsTikTok){
+      reloadTikTokScript();
+    }
+    if(needsInstagram){
+      loadScriptOnce("https://www.instagram.com/embed.js").then(function(){
+        if(window.instgrm) window.instgrm.Embeds.process();
+      });
+    }
+    if(needsX){
+      loadScriptOnce("https://platform.twitter.com/widgets.js").then(function(){
+        if(window.twttr && window.twttr.widgets) window.twttr.widgets.load();
+      });
+    }
+
+    freshIds.clear();
+  }
+
+  function handleIncomingShare(){
+    var params = new URLSearchParams(window.location.search);
+    var combined = [params.get("url"), params.get("text"), params.get("title")].filter(Boolean).join(" ");
+    var url = extractFirstUrl(combined);
+    if(url){
+      var platform = detectPlatform(url);
+      if(platform){
+        addEntry(platform, url, params.get("title") || "");
+      }
+    }
+    if(window.location.search){
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  }
+
+  document.getElementById("captureForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var input = document.getElementById("captureInput");
+    var errorEl = document.getElementById("captureError");
+    var url = extractFirstUrl(input.value);
+    var platform = url ? detectPlatform(url) : null;
+    if(!platform){
+      errorEl.style.display = "block";
+      return;
+    }
+    errorEl.style.display = "none";
+    addEntry(platform, url, "");
+    input.value = "";
+    render();
+  });
+
+  document.getElementById("clearAllBtn").addEventListener("click", clearAll);
+
+  handleIncomingShare();
+  render();
+
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
+})();
+</script>
+
+</body>
+</html>
